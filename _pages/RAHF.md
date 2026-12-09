@@ -48,14 +48,14 @@ nav: false
 </style>
 
 <p class="rahf-resource-links">
-  <a href="{{ '/assets/projects/rahf/RAHF_Poster.pdf' | relative_url }}"><b>Poster</b></a> | <a href="#demo-video"><b>Demo Video</b></a> | <a href="{{ '/assets/projects/rahf/RAHF_paper.pdf' | relative_url }}"><b>Paper</b></a>
+  <a href="../assets/projects/rahf/RAHF_Poster.pdf"><b>Poster</b></a> | <a href="#demo-video"><b>Demo Video</b></a> | <a href="../assets/projects/rahf/RAHF_paper.pdf"><b>Paper</b></a>
 </p>
 
 <div class="teaser-player" id="demo-video">
-  <video autoplay loop muted playsinline controls preload="metadata" poster="{{ '/assets/projects/rahf/overview-still.jpg' | relative_url }}" aria-label="Three BridgeSim driving scenarios. Compare pretrained DrivoR, the Stage 1 policy and the full RAHF policy.">
-    <source src="{{ '/assets/projects/rahf/overview.webm' | relative_url }}" type="video/webm">
-    <source src="{{ '/assets/projects/rahf/overview.mp4' | relative_url }}" type="video/mp4">
-    <a href="{{ '/assets/projects/rahf/overview.mp4' | relative_url }}">Download the driving comparison</a>
+  <video autoplay loop muted playsinline controls preload="metadata" poster="../assets/projects/rahf/overview-still.jpg" aria-label="Three BridgeSim driving scenarios. Compare pretrained DrivoR, the Stage 1 policy and the full RAHF policy.">
+    <source src="../assets/projects/rahf/overview.webm" type="video/webm">
+    <source src="../assets/projects/rahf/overview.mp4" type="video/mp4">
+    <a href="../assets/projects/rahf/overview.mp4">Download the driving comparison</a>
   </video>
 </div>
 
@@ -76,7 +76,7 @@ On BridgeSim-NavHard, human-guided RAHF raises DrivoR’s driving score from **4
 ## Motivation
 
 <figure class="research-image figure-overview">
-  <a href="{{ '/assets/projects/rahf/overview.png' | relative_url }}" aria-label="Enlarge the two-stage RAHF overview"><img class="my-image" src="{{ '/assets/projects/rahf/overview.png' | relative_url }}" loading="lazy" alt="A human takes over from the base driving policy. After fine-tuning, a reward selects the best trajectory from the improved policy’s proposals."></a>
+  <a href="../assets/projects/rahf/overview.png" aria-label="Enlarge the two-stage RAHF overview"><img class="my-image" src="../assets/projects/rahf/overview.png" loading="lazy" alt="A human takes over from the base driving policy. After fine-tuning, a reward selects the best trajectory from the improved policy’s proposals."></a>
 </figure>
 
 A driver trained on expert logs sees what to do when the car is in the right lane and facing the right direction. If its own steering drifts, it can reach a state absent from those logs. At that point even its highest-scoring plan may lead to a collision.
@@ -92,7 +92,7 @@ A human can show the agent **how to recover** in such a state. Once the policy c
 **Stage 2 · Reward-amplified rollouts.** At each new state, the improved policy proposes several trajectories. The verifiable reward selects the best one to execute. We keep the entire group and its scores for the next update.
 
 <figure class="research-image figure-method">
-  <a href="{{ '/assets/projects/rahf/objective.png' | relative_url }}" aria-label="Enlarge the RAHF training objective"><img class="my-image" src="{{ '/assets/projects/rahf/objective.png' | relative_url }}" loading="lazy" alt="Groups of candidate trajectories are scored in both stages. Above-average candidates become weighted training targets."></a>
+  <a href="../assets/projects/rahf/objective.png" aria-label="Enlarge the RAHF training objective"><img class="my-image" src="../assets/projects/rahf/objective.png" loading="lazy" alt="Groups of candidate trajectories are scored in both stages. Above-average candidates become weighted training targets."></a>
 </figure>
 
 **Learning from each group.** Above-average candidates receive positive weights based on their reward advantage. The trajectory loss moves the nearest current proposal toward each target. A second loss teaches the policy’s scorer to estimate the reward for every policy proposal. At test time, the learned scorer chooses the action.
@@ -102,7 +102,7 @@ A human can show the agent **how to recover** in such a state. Once the policy c
 **Preserving the pretrained policy.** PAM freezes the perception backbone and original planning head. A trainable copy of the head adds a correction to the original output. Zero-initialized projections let training start from the pretrained behavior.
 
 <figure class="research-image figure-pam">
-  <a href="{{ '/assets/projects/rahf/pam.png' | relative_url }}" aria-label="Enlarge the Policy Adaptation Module diagram"><img class="my-image" src="{{ '/assets/projects/rahf/pam.png' | relative_url }}" loading="lazy" alt="The frozen perception backbone supplies features to a frozen planning head and to a parallel, trainable residual branch."></a>
+  <a href="../assets/projects/rahf/pam.png" aria-label="Enlarge the Policy Adaptation Module diagram"><img class="my-image" src="../assets/projects/rahf/pam.png" loading="lazy" alt="The frozen perception backbone supplies features to a frozen planning head and to a parallel, trainable residual branch."></a>
 </figure>
 
 <!--research-section-splitter-->
@@ -128,7 +128,7 @@ A human can show the agent **how to recover** in such a state. Once the policy c
 **Zero-shot transfer.** On hard HUGSIM scenes, the pretrained policy scores 19.4 and RAHF scores **30.3** on the HD-Score metric, after training only in BridgeSim. The right panel shows the policies approaching the same vehicle in HUGSIM.
 
 <figure class="research-image figure-result">
-  <a href="{{ '/assets/projects/rahf/qualitative.png' | relative_url }}" aria-label="Enlarge the driving comparisons in MetaDrive and HUGSIM"><img class="my-image" src="{{ '/assets/projects/rahf/qualitative.png' | relative_url }}" loading="lazy" alt="Left, RAHF steers around a truck in MetaDrive. Right, in HUGSIM the pretrained policy collides at four seconds while RAHF passes on the left."></a>
+  <a href="../assets/projects/rahf/qualitative.png" aria-label="Enlarge the driving comparisons in MetaDrive and HUGSIM"><img class="my-image" src="../assets/projects/rahf/qualitative.png" loading="lazy" alt="Left, RAHF steers around a truck in MetaDrive. Right, in HUGSIM the pretrained policy collides at four seconds while RAHF passes on the left."></a>
 </figure>
 
 **Robotic manipulation.** On RoboSuite Table Wiping, each learned method trains on 5,000 samples. Across 100 evaluation episodes, RAHF succeeds in **93%**, compared with **81%** for reward-weighted regression (RWR) and **79%** for advantage-weighted regression (AWR).
