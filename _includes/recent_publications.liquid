@@ -6,8 +6,8 @@ Recent Papers
 
 <div class="publications">
   {% comment %}
-  Display the 15 most recent publications
+  Display selected publications from 2026 onward
   Override global grouping settings for this specific bibliography
   {% endcomment %}
-  {% bibliography --group_by none --query @*[selected=true]* %}
+  {% bibliography --group_by none --query @*[selected=true,year>=2026]* %}
 </div>
