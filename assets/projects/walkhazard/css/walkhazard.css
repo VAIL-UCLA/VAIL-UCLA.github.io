@@ -156,3 +156,6 @@ html[data-theme='dark'] { --wh-line: #444; --wh-soft: #222; --wh-mute: #bbb; }
 
 /* 12-18: identical hover underline under both header links in every browser */
 .wh-links a:hover, .wh-links a:focus { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-skip-ink: none; }
+
+/* Link line sits in its own section; drop that section's box so it reads as part of the header (Bolei 12-20). */
+.research-section:has(.wh-links) { border: none; box-shadow: none; background: none; padding: 0; margin-top: 0; margin-bottom: 0; }
